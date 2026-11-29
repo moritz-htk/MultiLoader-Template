@@ -22,6 +22,14 @@ tasks.named('compileJava', JavaCompile) {
     source(configurations.commonJava)
 }
 
+sourceSets {
+    main {
+        java {
+            srcDir project(":common").file("src/main/java")
+        }
+    }
+}
+
 processResources {
     dependsOn(configurations.commonResources)
     from(configurations.commonResources)
